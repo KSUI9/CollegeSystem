@@ -78,6 +78,16 @@ vector<Grade> loadGrades() {
   return grades;
 }
 
+void findById(const vector<Student>& students, int id) {
+  for (const Student& s : students) {
+  if (id == s.stu_ID){
+    cout << s.stu_ID << "," << s.stu_FIO << "," << s.stu_AGE << endl;
+  return;
+  }
+  }
+  cerr << "Не удалось найти студента" << endl;
+}
+
 int main() {
 
   vector<Student> students;
