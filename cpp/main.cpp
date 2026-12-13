@@ -59,6 +59,25 @@ ofstream file("data/grades.csv");
   }
 }
 
+vector<Grade> loadGrades() {
+  vector<Grade> grades;
+  ifstream file("data/grades.csv");
+  if (!file.is_open()) {
+    cerr << "Не удалось открыть файл" << endl;
+    return grades;
+  }
+
+  string line;
+  while (getline(file, line)) {
+    stringstream ss(line);
+    string id, bal;
+    getline(ss, id, ',');
+    getline(ss, bal, ',');
+    grades.push_back({stoi(bal), stoi(id)});
+  }
+  return grades;
+}
+
 int main() {
 
   vector<Student> students;
