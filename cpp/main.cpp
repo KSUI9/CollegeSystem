@@ -48,6 +48,17 @@ vector<Student> loadStudents() {
   return students;
 }
 
+void saveGrades(const vector<Grade>& grades) {
+ofstream file("data/grades.csv");
+  if (!file.is_open()) {
+    cerr << "Не удалось открыть файл" << endl;
+    return;
+  }
+  for (const Grade& g : grades) {
+    file << g.gra_ID << "," << g.gra_Bal << endl;
+  }
+}
+
 int main() {
 
   vector<Student> students;
