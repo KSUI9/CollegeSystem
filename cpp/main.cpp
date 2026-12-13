@@ -88,14 +88,32 @@ void findById(const vector<Student>& students, int id) {
   cerr << "Не удалось найти студента" << endl;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+  if (argc < 2){
+    cerr << "Нет команды" << endl;
+    return 1;
+  }
+  string command = argv[1];
 
-  vector<Student> students;
-  students.push_back({1, "Vir Hrom Tuz", 16});
-  saveStudents(students);
+  if (command == "load_students") {
+    vector<Student> students = loadStudents();
+    for (const Student& s : students) {
+      cout << s.stu_ID << "," << s.stu_FIO << "," << s.stu_AGE << endl;
+    }
+  }
+    else if (command == "find") {
+      if (argc < 3){
+        cerr << "Нет ID" << endl;
+        return 1;
+      }   
 
-
-
-  
-  return 0;
-}
+      int id = stoi(argv[2]);
+      vector<Student> students = loadStudents();
+      findById(students, id);
+    }
+    else {
+      cerr << "Неизвестная команда" << endl;
+      return 1;
+    }
+    return 0;
+  }
