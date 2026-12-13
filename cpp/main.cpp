@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
-
+#include <sstream>
 
 using namespace std;
 
@@ -26,6 +26,26 @@ ofstream file("data/students.csv");
   for (const Student& s : students) {
     file << s.stu_ID << "," << s.stu_FIO << "," << s.stu_AGE << endl;
   }
+}
+
+vector<Student> loadStudents() {
+  vector<Student> students;
+  ifstream file("data/students.csv");
+  if (!file.is_open()) {
+    cerr << "Не удалось открыть файл" << endl;
+    return students;
+  }
+
+  string line;
+  while (getline(file, line)) {
+    stringstream ss(line);
+    string id, fio, age;
+    getline(ss, id, ',');
+    getline(ss, fio, ',');
+    getline(ss, age, ',');
+    students.push_back({stoi(id), fio, stoi(age)});
+  }
+  return students;
 }
 
 int main() {
