@@ -111,6 +111,19 @@ int main(int argc, char* argv[]) {
       vector<Student> students = loadStudents();
       findById(students, id);
     }
+    else if (command == "save_students") {
+      vector<Student> students;
+      string line;
+      while(getline(cin, line)) {
+        stringstream ss(line);
+    string id, fio, age;
+    getline(ss, id, ',');
+    getline(ss, fio, ',');
+    getline(ss, age, ',');
+    students.push_back({stoi(id), fio, stoi(age)});
+      }
+      saveStudents(students);
+    }
     else {
       cerr << "Неизвестная команда" << endl;
       return 1;
