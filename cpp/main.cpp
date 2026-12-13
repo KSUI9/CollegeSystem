@@ -130,6 +130,18 @@ int main(int argc, char* argv[]) {
         cout << g.gra_ID << "," << g.gra_Bal << endl;
       }
     }
+    else if (command == "save_grades") {
+      vector<Grade> grades;
+      string line;
+      while(getline(cin, line)) {
+        stringstream ss(line);
+    string id, bal;
+    getline(ss, id, ',');
+    getline(ss, bal, ',');
+    grades.push_back({stoi(bal), stoi(id)});
+      }
+      saveGrades(grades);
+    }
     else {
       cerr << "Неизвестная команда" << endl;
       return 1;
