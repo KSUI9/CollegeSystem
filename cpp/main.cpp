@@ -124,6 +124,12 @@ int main(int argc, char* argv[]) {
       }
       saveStudents(students);
     }
+    else if (command == "load_grades") {
+      vector<Grade> grades = loadGrades();
+      for (const Grade& g : grades) {
+        cout << g.gra_ID << "," << g.gra_Bal << endl;
+      }
+    }
     else {
       cerr << "Неизвестная команда" << endl;
       return 1;
